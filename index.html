@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Orlay Pay — Continuità di vendita per eventi live ad alta affluenza. Ordine, pagamento e ritiro in un'unica regia.">
+    <title>Orlay Pay — Continuità di vendita per eventi live</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-primary: #3BB4E5;
+            --color-primary-dark: #2A9BD0;
+            --color-primary-light: #5FC7EF;
+            --color-primary-glow: rgba(59, 180, 229, 0.25);
+            --color-primary-soft: rgba(59, 180, 229, 0.08);
+
+            --color-accent: #FF6B35;
+            --color-accent-dark: #E55A28;
+            --color-accent-light: #FF8A5C;
+
+            --color-bg-dark: #0B1120;
+            --color-bg-section: #0F1729;
+            --color-bg-card: #151E33;
+            --color-bg-card-hover: #1A2540;
+            --color-bg-light: #F7F8FC;
+            --color-bg-white: #FFFFFF;
+
+            --color-text-white: #FFFFFF;
+            --color-text-muted: #8A94A8;
+            --color-text-light: #C0C8D8;
+            --color-text-dark: #1A1F2E;
+            --color-text-body: #4A5268;
+
+            --color-border: rgba(255, 255, 255, 0.08);
+            --color-border-light: #E2E6EF;
+
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --space-4xl: 6rem;
+            --space-5xl: 8rem;
+
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 2rem;
+            --font-size-4xl: 2.5rem;
+            --font-size-5xl: 3.25rem;
+
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.18);
+            --shadow-xl: 0 16px 48px rgba(0,0,0,0.24);
+            --shadow-glow: 0 0 40px var(--color-primary-glow);
+
+            --transition-fast: 150ms ease;
+            --transition-base: 250ms ease;
+            --transition-slow: 400ms ease;
+
+            --container-max: 1200px;
+            --navbar-height: 72px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            background-color: var(--color-bg-white);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; transition: color var(--transition-fast); }
+        button, input, textarea, select { font-family: inherit; font-size: inherit; }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin-inline: auto;
+            padding-inline: var(--space-lg);
+        }
+
+        .section { padding-block: var(--space-4xl); }
+        .section--dark { background-color: var(--color-bg-dark); color: var(--color-text-white); }
+        .section--deep { background-color: var(--color-bg-section); color: var(--color-text-white); }
+        .section--light { background-color: var(--color-bg-light); }
+
+        .section__eyebrow {
+            display: inline-block;
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .section__title {
+            font-size: var(--font-size-3xl);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: var(--space-lg);
+            letter-spacing: -0.02em;
+        }
+
+        .section__subtitle {
+            font-size: var(--font-size-lg);
+            line-height: 1.7;
+            max-width: 720px;
+            opacity: 0.85;
+        }
+
+        .section__header { margin-bottom: var(--space-3xl); }
+        .section__header--center { text-align: center; margin-inline: auto; }
+        .section__header--center .section__subtitle { margin-inline: auto; }
+
+        /* NAVBAR */
+        .navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            height: var(--navbar-height);
+            display: flex;
+            align-items: center;
+            transition: background-color var(--transition-base), box-shadow var(--transition-base);
+            background-color: transparent;
+        }
+
+        .navbar.is-scrolled {
+            background-color: rgba(11, 17, 32, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 1px 0 var(--color-border);
+        }
+
+        .navbar .container { display: flex; align-items: center; justify-content: space-between; }
+        .navbar__logo { display: flex; align-items: center; gap: var(--space-sm); }
+        .navbar__logo img { height: 36px; width: auto; filter: brightness(0) invert(1); transition: filter var(--transition-base); }
+
+        .navbar__links { display: none; list-style: none; gap: var(--space-xl); align-items: center; }
+        .navbar__links a {
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            color: var(--color-text-light);
+            transition: color var(--transition-fast);
+        }
+        .navbar__links a:hover { color: var(--color-primary); }
+        .navbar__cta { display: none; }
+
+        .navbar__mobile-toggle {
+            display: flex; flex-direction: column; gap: 5px;
+            background: none; border: none; cursor: pointer;
+            padding: var(--space-sm);
+        }
+        .navbar__mobile-toggle span {
+            display: block; width: 24px; height: 2px;
+            background-color: var(--color-text-white);
+            border-radius: 2px;
+            transition: transform var(--transition-base), opacity var(--transition-base);
+        }
+        .navbar__mobile-toggle.is-active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .navbar__mobile-toggle.is-active span:nth-child(2) { opacity: 0; }
+        .navbar__mobile-toggle.is-active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        .navbar__mobile-menu {
+            display: none;
+            position: fixed;
+            top: var(--navbar-height); left: 0; right: 0; bottom: 0;
+            background-color: rgba(11, 17, 32, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 999;
+            padding: var(--space-2xl) var(--space-lg);
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+        .navbar__mobile-menu.is-open { display: flex; }
+        .navbar__mobile-menu a {
+            font-size: var(--font-size-xl);
+            font-weight: 600;
+            color: var(--color-text-light);
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--color-border);
+            transition: color var(--transition-fast);
+        }
+        .navbar__mobile-menu a:hover { color: var(--color-primary); }
+        .navbar__mobile-menu .btn { margin-top: var(--space-lg); }
+
+        @media (min-width: 768px) {
+            .navbar__links { display: flex; }
+            .navbar__cta { display: inline-flex; }
+            .navbar__mobile-toggle { display: none; }
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: var(--space-sm);
+            padding: 14px 32px;
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            border: none; cursor: pointer;
+            transition: all var(--transition-base);
+            white-space: nowrap;
+            line-height: 1.4;
+        }
+        .btn--primary {
+            background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%);
+            color: var(--color-text-white);
+            box-shadow: 0 4px 16px rgba(255, 107, 53, 0.35);
+        }
+        .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(255, 107, 53, 0.5); }
+        .btn--primary:active { transform: translateY(0); }
+        .btn--secondary {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: var(--color-text-white);
+            box-shadow: 0 4px 16px rgba(59, 180, 229, 0.35);
+        }
+        .btn--secondary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(59, 180, 229, 0.5); }
+        .btn--outline {
+            background: transparent;
+            color: var(--color-text-white);
+            border: 1.5px solid rgba(255,255,255,0.2);
+        }
+        .btn--outline:hover { border-color: var(--color-primary); color: var(--color-primary); }
+        .btn--sm { padding: 10px 22px; font-size: var(--font-size-sm); }
+        .btn--block { width: 100%; }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(165deg, var(--color-bg-dark) 0%, #0D1A2F 40%, #0F1F38 100%);
+            overflow: hidden;
+            padding-top: calc(var(--navbar-height) + var(--space-2xl));
+            padding-bottom: var(--space-4xl);
+            color: var(--color-text-white);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(59,180,229,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,107,53,0.05) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .hero__orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .hero__orb--1 { width: 400px; height: 400px; background: var(--color-primary); top: -100px; right: -100px; animation-delay: 0s; }
+        .hero__orb--2 { width: 300px; height: 300px; background: var(--color-accent); bottom: -50px; left: -50px; animation-delay: -4s; opacity: 0.15; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-3xl);
+            align-items: center;
+        }
+
+        .hero__content { max-width: 600px; }
+
+        .hero__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+            padding: 6px 14px;
+            background: rgba(59, 180, 229, 0.1);
+            border: 1px solid rgba(59, 180, 229, 0.2);
+            border-radius: var(--radius-full);
+            margin-bottom: var(--space-xl);
+        }
+        .hero__eyebrow::before {
+            content: '';
+            display: inline-block;
+            width: 6px; height: 6px;
+            background-color: var(--color-primary);
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero__title {
+            font-size: var(--font-size-4xl);
+            font-weight: 900;
+            line-height: 1.1;
+            color: var(--color-text-white);
+            margin-bottom: var(--space-xl);
+            letter-spacing: -0.03em;
+        }
+
+        .hero__title em {
+            font-style: normal;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero__description {
+            font-size: var(--font-size-lg);
+            line-height: 1.7;
+            color: var(--color-text-light);
+            margin-bottom: var(--space-xl);
+            max-width: 540px;
+        }
+
+        .hero__pillars {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            margin-bottom: var(--space-2xl);
+        }
+        .hero__pillar {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            color: var(--color-text-light);
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-full);
+        }
+        .hero__pillar img { width: 22px; height: 22px; }
+
+        .hero__actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .hero__microcopy { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+        .hero__microcopy span { opacity: 0.5; margin-inline: 4px; }
+
+        .hero__visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+        }
+
+        .hero__visual-glow {
+            position: absolute;
+            inset: -40px;
+            background: radial-gradient(circle at center, rgba(59,180,229,0.18) 0%, transparent 65%);
+            filter: blur(40px);
+            pointer-events: none;
+        }
+
+        .hero__visual img {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            max-height: 520px;
+            width: auto;
+            height: auto;
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.5));
+            animation: float-hero 6s ease-in-out infinite;
+        }
+
+        @keyframes float-hero {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        @media (min-width: 1024px) {
+            .hero .container { grid-template-columns: 1fr 1fr; }
+            .hero__title { font-size: var(--font-size-5xl); }
+        }
+
+        /* PROBLEM */
+        .problem { background: var(--color-bg-white); }
+        .problem .section__title { color: var(--color-text-dark); }
+        .problem .section__subtitle { color: var(--color-text-body); }
+
+        .problem__grid { display: grid; grid-template-columns: 1fr; gap: var(--space-xl); }
+
+        .problem__card {
+            padding: var(--space-2xl);
+            background: var(--color-bg-light);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border-light);
+            transition: transform var(--transition-base), box-shadow var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem__card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+
+        .problem__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        .problem__card:hover::before { opacity: 1; }
+
+        .problem__icon {
+            width: 64px; height: 64px;
+            border-radius: var(--radius-md);
+            background: var(--color-bg-white);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: var(--space-lg);
+            border: 1px solid var(--color-border-light);
+        }
+        .problem__icon img { width: 36px; height: 36px; }
+
+        .problem__card h3 {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-text-dark);
+            margin-bottom: var(--space-md);
+            letter-spacing: -0.01em;
+        }
+
+        .problem__card p { color: var(--color-text-body); line-height: 1.7; }
+
+        @media (min-width: 768px) { .problem__grid { grid-template-columns: repeat(3, 1fr); } }
+
+        /* SOLUTION */
+        .solution { background: var(--color-bg-dark); color: var(--color-text-white); position: relative; overflow: hidden; }
+        .solution::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(59,180,229,0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .solution .container { position: relative; z-index: 1; }
+        .solution .section__title { color: var(--color-text-white); }
+        .solution .section__subtitle { color: var(--color-text-light); }
+
+        .solution__grid { display: grid; grid-template-columns: 1fr; gap: var(--space-xl); }
+
+        .solution__card {
+            padding: var(--space-2xl);
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            transition: transform var(--transition-base), border-color var(--transition-base);
+            position: relative;
+        }
+        .solution__card:hover { transform: translateY(-4px); border-color: rgba(59, 180, 229, 0.3); }
+
+        .solution__card-icon {
+            width: 56px; height: 56px;
+            border-radius: var(--radius-md);
+            background: rgba(59, 180, 229, 0.08);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: var(--space-lg);
+            border: 1px solid rgba(59, 180, 229, 0.15);
+        }
+        .solution__card-icon img { width: 32px; height: 32px; }
+
+        .solution__card h3 { font-size: var(--font-size-xl); font-weight: 700; margin-bottom: var(--space-md); color: var(--color-text-white); letter-spacing: -0.01em; }
+        .solution__card p { color: var(--color-text-muted); line-height: 1.7; }
+
+        @media (min-width: 768px) { .solution__grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .solution__grid { grid-template-columns: repeat(4, 1fr); } }
+
+        /* FEATURE */
+        .feature { padding-block: var(--space-4xl); }
+        .feature--light { background: var(--color-bg-light); }
+        .feature--dark { background: var(--color-bg-section); color: var(--color-text-white); }
+        .feature--white { background: var(--color-bg-white); }
+
+        .feature .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-3xl);
+            align-items: center;
+        }
+
+        .feature__text { max-width: 520px; }
+        .feature__text .section__eyebrow { color: var(--color-primary); }
+
+        .feature__text h2 {
+            font-size: var(--font-size-3xl);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: var(--space-lg);
+            letter-spacing: -0.02em;
+        }
+
+        .feature--light .feature__text h2,
+        .feature--white .feature__text h2 { color: var(--color-text-dark); }
+        .feature__text > p { font-size: var(--font-size-lg); line-height: 1.7; margin-bottom: var(--space-lg); }
+        .feature--light .feature__text > p,
+        .feature--white .feature__text > p { color: var(--color-text-body); }
+        .feature--dark .feature__text > p { color: var(--color-text-light); }
+
+        .feature__list { list-style: none; display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-lg); }
+        .feature__list li {
+            display: flex;
+            gap: var(--space-md);
+            align-items: flex-start;
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+        }
+        .feature--light .feature__list li,
+        .feature--white .feature__list li { color: var(--color-text-body); }
+        .feature--dark .feature__list li { color: var(--color-text-light); }
+
+        .feature__list-icon {
+            flex-shrink: 0;
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            background: rgba(59, 180, 229, 0.12);
+            display: flex; align-items: center; justify-content: center;
+            margin-top: 2px;
+        }
+        .feature__list-icon svg { width: 14px; height: 14px; stroke: var(--color-primary); }
+        .feature__list strong { font-weight: 600; }
+        .feature--light .feature__list strong,
+        .feature--white .feature__list strong { color: var(--color-text-dark); }
+        .feature--dark .feature__list strong { color: var(--color-text-white); }
+
+        .feature__visual { position: relative; display: flex; justify-content: center; }
+
+        .feature__visual-glow {
+            position: absolute;
+            inset: -20px;
+            background: radial-gradient(circle at center, rgba(59,180,229,0.15) 0%, transparent 65%);
+            filter: blur(40px);
+            pointer-events: none;
+        }
+
+        .feature__visual img {
+            position: relative;
+            z-index: 1;
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 20px 50px rgba(0,0,0,0.3));
+        }
+
+        .feature__caption {
+            margin-top: var(--space-lg);
+            font-size: var(--font-size-sm);
+            line-height: 1.6;
+            padding-left: var(--space-lg);
+            border-left: 2px solid var(--color-primary);
+        }
+        .feature--light .feature__caption,
+        .feature--white .feature__caption { color: var(--color-text-body); }
+        .feature--dark .feature__caption { color: var(--color-text-muted); }
+
+        @media (min-width: 1024px) {
+            .feature .container { grid-template-columns: 1fr 1fr; }
+            .feature--reverse .feature__visual { order: -1; }
+        }
+
+        /* OPPORTUNITY */
+        .opportunity {
+            background: var(--color-bg-light);
+        }
+        .opportunity .section__title { color: var(--color-text-dark); }
+        .opportunity .section__subtitle { color: var(--color-text-body); }
+
+        .opportunity__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-lg);
+        }
+
+        .opportunity__card {
+            padding: var(--space-xl);
+            background: var(--color-bg-white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border-light);
+            display: flex;
+            gap: var(--space-lg);
+            align-items: flex-start;
+            transition: transform var(--transition-base), box-shadow var(--transition-base);
+        }
+        .opportunity__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+        .opportunity__icon {
+            flex-shrink: 0;
+            width: 56px; height: 56px;
+            border-radius: var(--radius-md);
+            background: var(--color-primary-soft);
+            display: flex; align-items: center; justify-content: center;
+        }
+        .opportunity__icon img { width: 32px; height: 32px; }
+
+        .opportunity__content h4 {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--color-text-dark);
+            margin-bottom: var(--space-xs);
+            letter-spacing: -0.01em;
+        }
+        .opportunity__content p { color: var(--color-text-body); line-height: 1.6; font-size: var(--font-size-base); }
+
+        @media (min-width: 768px) { .opportunity__grid { grid-template-columns: repeat(2, 1fr); } }
+
+        /* OFFLINE / RESILIENCE */
+        .offline {
+            background: var(--color-bg-section);
+            color: var(--color-text-white);
+            position: relative;
+            overflow: hidden;
+        }
+        .offline::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 80% 30%, rgba(59,180,229,0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .offline .container { position: relative; z-index: 1; }
+        .offline .section__title { color: var(--color-text-white); }
+        .offline .section__subtitle { color: var(--color-text-light); }
+
+        .offline__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-xl);
+            margin-top: var(--space-2xl);
+        }
+
+        .offline__card {
+            padding: var(--space-xl);
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            position: relative;
+            transition: transform var(--transition-base), border-color var(--transition-base);
+        }
+        .offline__card:hover { transform: translateY(-4px); border-color: rgba(59, 180, 229, 0.3); }
+
+        .offline__card-step {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px; height: 32px;
+            border-radius: 50%;
+            background: var(--color-primary);
+            color: var(--color-text-white);
+            font-size: var(--font-size-sm);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+        }
+
+        .offline__card h4 {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--color-text-white);
+            margin-bottom: var(--space-sm);
+        }
+        .offline__card p { color: var(--color-text-muted); line-height: 1.6; font-size: var(--font-size-base); }
+
+        @media (min-width: 600px) { .offline__grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .offline__grid { grid-template-columns: repeat(4, 1fr); } }
+
+        /* AUDIENCE */
+        .audience {
+            background: var(--color-bg-dark);
+            color: var(--color-text-white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .audience::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(255,107,53,0.04) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(59,180,229,0.04) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .audience .container { position: relative; z-index: 1; }
+        .audience .section__subtitle { margin-inline: auto; color: var(--color-text-light); }
+
+        .audience__chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-top: var(--space-2xl);
+        }
+
+        .audience__chip {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: 12px 24px;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            color: var(--color-text-light);
+            transition: all var(--transition-base);
+            cursor: default;
+        }
+
+        .audience__chip:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(59, 180, 229, 0.15);
+        }
+
+        .audience__chip-icon { font-size: 1.15rem; line-height: 1; display: inline-flex; }
+
+        /* ANALYTICS */
+        .analytics { background: var(--color-bg-white); }
+        .analytics .section__title { color: var(--color-text-dark); }
+        .analytics .section__subtitle { color: var(--color-text-body); }
+
+        .analytics__grid { display: grid; grid-template-columns: 1fr; gap: var(--space-xl); }
+
+        .analytics__card {
+            padding: var(--space-2xl);
+            background: var(--color-bg-light);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border-light);
+            position: relative;
+            overflow: hidden;
+            transition: transform var(--transition-base), box-shadow var(--transition-base);
+        }
+        .analytics__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+        .analytics__card-icon {
+            width: 56px; height: 56px;
+            border-radius: var(--radius-md);
+            background: var(--color-bg-white);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: var(--space-lg);
+            border: 1px solid var(--color-border-light);
+        }
+        .analytics__card-icon img { width: 32px; height: 32px; }
+
+        .analytics__card h4 {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            color: var(--color-text-dark);
+            margin-bottom: var(--space-sm);
+            letter-spacing: -0.01em;
+        }
+
+        .analytics__card p { font-size: var(--font-size-base); color: var(--color-text-body); line-height: 1.6; }
+
+        @media (min-width: 600px) { .analytics__grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .analytics__grid { grid-template-columns: repeat(4, 1fr); } }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(170deg, var(--color-bg-dark) 0%, #0D1A2F 60%, #101B30 100%);
+            color: var(--color-text-white);
+            position: relative;
+            overflow: hidden;
+            padding-block: var(--space-5xl);
+        }
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 100%, rgba(59,180,229,0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .cta-section .container {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-3xl);
+            align-items: start;
+        }
+
+        .cta-section__text h2 {
+            font-size: var(--font-size-3xl);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: var(--space-lg);
+            letter-spacing: -0.02em;
+        }
+
+        .cta-section__text p {
+            font-size: var(--font-size-lg);
+            color: var(--color-text-light);
+            line-height: 1.7;
+            max-width: 500px;
+            margin-bottom: var(--space-xl);
+        }
+
+        .cta-section__bullets { list-style: none; display: flex; flex-direction: column; gap: var(--space-md); }
+        .cta-section__bullets li {
+            display: flex;
+            gap: var(--space-md);
+            align-items: flex-start;
+            color: var(--color-text-light);
+        }
+        .cta-section__bullets svg { flex-shrink: 0; margin-top: 4px; }
+
+        .cta-form {
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            padding: var(--space-2xl);
+        }
+
+        .cta-form__group { margin-bottom: var(--space-lg); }
+        .cta-form__row { display: grid; grid-template-columns: 1fr; gap: var(--space-lg); }
+
+        .cta-form label {
+            display: block;
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+            color: var(--color-text-light);
+            margin-bottom: var(--space-sm);
+        }
+
+        .cta-form input, .cta-form textarea, .cta-form select {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text-white);
+            font-size: var(--font-size-base);
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+            outline: none;
+        }
+
+        .cta-form input::placeholder, .cta-form textarea::placeholder { color: var(--color-text-muted); }
+
+        .cta-form input:focus, .cta-form textarea:focus, .cta-form select:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(59, 180, 229, 0.15);
+        }
+
+        .cta-form select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238A94A8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        .cta-form select option { background: var(--color-bg-card); color: var(--color-text-white); }
+        .cta-form textarea { resize: vertical; min-height: 100px; }
+        .cta-form__submit { margin-top: var(--space-sm); }
+
+        .cta-form__microcopy {
+            margin-top: var(--space-md);
+            font-size: var(--font-size-xs);
+            color: var(--color-text-muted);
+            text-align: center;
+        }
+
+        .cta-form__success { display: none; text-align: center; padding: var(--space-3xl) var(--space-xl); }
+        .cta-form__success.is-visible { display: block; }
+
+        .cta-form__success-icon {
+            width: 64px; height: 64px;
+            border-radius: 50%;
+            background: rgba(40, 200, 64, 0.12);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto var(--space-xl);
+        }
+
+        .cta-form__success h3 { font-size: var(--font-size-2xl); font-weight: 700; margin-bottom: var(--space-md); }
+        .cta-form__success p { color: var(--color-text-muted); line-height: 1.6; }
+
+        @media (min-width: 600px) { .cta-form__row { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) {
+            .cta-section .container { grid-template-columns: 1fr 1.2fr; }
+        }
+
+        /* FOOTER */
+        .footer-bar {
+            background: var(--color-bg-dark);
+            border-top: 1px solid var(--color-border);
+            padding: var(--space-xl) 0;
+        }
+        .footer-bar .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-md);
+            text-align: center;
+        }
+        .footer-bar__logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        .footer-bar__logo img { height: 28px; width: auto; filter: brightness(0) invert(1); }
+        .footer-bar__copy { font-size: var(--font-size-sm); color: var(--color-text-muted); }
+
+        @media (min-width: 768px) {
+            .footer-bar .container { flex-direction: row; justify-content: space-between; }
+        }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+        .reveal-stagger > .reveal:nth-child(1) { transition-delay: 0ms; }
+        .reveal-stagger > .reveal:nth-child(2) { transition-delay: 100ms; }
+        .reveal-stagger > .reveal:nth-child(3) { transition-delay: 200ms; }
+        .reveal-stagger > .reveal:nth-child(4) { transition-delay: 300ms; }
+
+        /* RESPONSIVE */
+        @media (max-width: 767px) {
+            .section { padding-block: var(--space-3xl); }
+            .section__title { font-size: var(--font-size-2xl); }
+            .section__subtitle { font-size: var(--font-size-base); }
+            .hero__title { font-size: var(--font-size-3xl); }
+            .hero__description { font-size: var(--font-size-base); }
+            .feature__text h2 { font-size: var(--font-size-2xl); }
+            .cta-section__text h2 { font-size: var(--font-size-2xl); }
+            .cta-form { padding: var(--space-xl); }
+        }
+
+        @media (min-width: 768px) {
+            .section__title { font-size: var(--font-size-4xl); }
+            .feature__text h2 { font-size: var(--font-size-4xl); }
+            .cta-section__text h2 { font-size: var(--font-size-4xl); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar" aria-label="Navigazione principale">
+        <div class="container">
+            <a href="#" class="navbar__logo" aria-label="Orlay Pay – Home">
+                <img src="./images/logo.png" alt="Orlay Pay">
+            </a>
+
+            <ul class="navbar__links">
+                <li><a href="#problema">Problema</a></li>
+                <li><a href="#soluzione">Soluzione</a></li>
+                <li><a href="#funzionalita">Funzionalità</a></li>
+                <li><a href="#analytics">Analytics</a></li>
+            </ul>
+
+            <a href="#demo" class="btn btn--primary btn--sm navbar__cta">Richiedi una demo</a>
+
+            <button class="navbar__mobile-toggle" id="mobileToggle" aria-label="Apri menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div class="navbar__mobile-menu" id="mobileMenu">
+            <a href="#problema">Problema</a>
+            <a href="#soluzione">Soluzione</a>
+            <a href="#funzionalita">Funzionalità</a>
+            <a href="#analytics">Analytics</a>
+            <a href="#demo" class="btn btn--primary btn--block">Richiedi una demo</a>
+        </div>
+    </nav>
+
+    <!-- 1. HERO -->
+    <section class="hero" id="hero">
+        <div class="hero__orb hero__orb--1" aria-hidden="true"></div>
+        <div class="hero__orb hero__orb--2" aria-hidden="true"></div>
+
+        <div class="container">
+            <div class="hero__content">
+                <div class="hero__eyebrow">Continuità di vendita per eventi live</div>
+
+                <h1 class="hero__title">
+                    Il pubblico è già lì.<br>
+                    <em>Non perdere vendite</em> nei momenti di picco.
+                </h1>
+
+                <p class="hero__description">
+                    Orlay Pay è il sistema che protegge ordine, pagamento e ritiro quando traffico, rete e operatività si complicano. Per organizzatori, venue e operatori food &amp; beverage che non vogliono lasciare ricavi sul tavolo.
+                </p>
+
+                <div class="hero__pillars">
+                    <div class="hero__pillar"><img src="./images/order-icon.png" alt=""> Order</div>
+                    <div class="hero__pillar"><img src="./images/payment-icon.png" alt=""> Payment</div>
+                    <div class="hero__pillar"><img src="./images/pickup-icon.png" alt=""> Pickup</div>
+                </div>
+
+                <div class="hero__actions">
+                    <a href="#demo" class="btn btn--primary">Richiedi una demo</a>
+                    <a href="#soluzione" class="btn btn--outline">Scopri come funziona</a>
+                </div>
+
+                <p class="hero__microcopy">
+                    Festival <span>·</span> Concerti <span>·</span> Stadi <span>·</span> Hospitality <span>·</span> Aree VIP
+                </p>
+            </div>
+
+            <div class="hero__visual">
+                <div class="hero__visual-glow" aria-hidden="true"></div>
+                <img src="./images/paymentdevice.png" alt="POS Orlay Pay con flusso ordine, pagamento e ritiro" loading="eager">
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. PROBLEM -->
+    <section class="section problem" id="problema">
+        <div class="container">
+            <div class="section__header section__header--center">
+                <span class="section__eyebrow">Il problema</span>
+                <h2 class="section__title reveal">La vendita si perde prima del pagamento, non solo al pagamento.</h2>
+                <p class="section__subtitle reveal">
+                    Nei grandi eventi si perde fatturato quando il percorso di acquisto si rompe proprio nei momenti di massima domanda. Il fan rinuncia se non capisce subito cosa comprare, dove andare o quanto dovrà aspettare.
+                </p>
+            </div>
+
+            <div class="problem__grid reveal-stagger">
+                <div class="problem__card reveal">
+                    <div class="problem__icon"><img src="./images/queue-icon.png" alt=""></div>
+                    <h3>Code e doppia attesa</h3>
+                    <p>Fila per pagare, fila per ritirare. Nei picchi il tempo di attesa diventa perdita di ricavo: il fan rimanda o rinuncia, soprattutto quando percepisce caos.</p>
+                </div>
+
+                <div class="problem__card reveal">
+                    <div class="problem__icon"><img src="./images/staff-icon.png" alt=""></div>
+                    <h3>Staff sotto pressione</h3>
+                    <p>Il banco si intasa e lo staff smette di servire per gestire confusione, ricostruire ordini e risolvere problemi. Ogni passaggio in più abbassa conversione e scontrino medio.</p>
+                </div>
+
+                <div class="problem__card reveal">
+                    <div class="problem__icon"><img src="./images/data-fragmented-icon.png" alt=""></div>
+                    <h3>Dati frammentati</h3>
+                    <p>Con strumenti separati i dati arrivano tardi o incompleti. Ogni evento riparte quasi da zero invece di accumulare apprendimento operativo utile per il prossimo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SOLUTION -->
+    <section class="section solution" id="soluzione">
+        <div class="container">
+            <div class="section__header section__header--center">
+                <span class="section__eyebrow">La soluzione</span>
+                <h2 class="section__title reveal">Una regia unica per trasformare il servizio in ricavo.</h2>
+                <p class="section__subtitle reveal">
+                    Orlay Pay mantiene lo stesso livello di servizio anche quando cambia il modo di pagamento. Il cliente arriva già deciso, lo staff non rallenta il flusso, ogni punto bar diventa un moltiplicatore di vendite.
+                </p>
+            </div>
+
+            <div class="solution__grid reveal-stagger">
+                <div class="solution__card reveal">
+                    <div class="solution__card-icon"><img src="./images/seamless-service-icon.png" alt=""></div>
+                    <h3>Più ordini completati</h3>
+                    <p>Soprattutto nelle finestre di massima domanda, dove oggi si perde di più.</p>
+                </div>
+
+                <div class="solution__card reveal">
+                    <div class="solution__card-icon"><img src="./images/unified-system-icon.png" alt=""></div>
+                    <h3>Più velocità al banco</h3>
+                    <p>Meno passaggi manuali, meno errori, meno improvvisazione sul campo.</p>
+                </div>
+
+                <div class="solution__card reveal">
+                    <div class="solution__card-icon"><img src="./images/real-time-updates-icon.png" alt=""></div>
+                    <h3>Più controllo per zona</h3>
+                    <p>Ordini, incassi, ritiri e performance leggibili per area in tempo reale.</p>
+                </div>
+
+                <div class="solution__card reveal">
+                    <div class="solution__card-icon"><img src="./images/integrated-data-icon.png" alt=""></div>
+                    <h3>Più valore post-evento</h3>
+                    <p>Dati utili per decidere pricing, staffing e layout dei prossimi eventi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. OPPORTUNITY (slide 6) -->
+    <section class="section opportunity">
+        <div class="container">
+            <div class="section__header section__header--center">
+                <span class="section__eyebrow">L'opportunità</span>
+                <h2 class="section__title reveal">Da collo di bottiglia a leva di ricavo.</h2>
+                <p class="section__subtitle reveal">
+                    Trasformare i punti di servizio nel momento più profittevole dell'evento, non in quello più critico.
+                </p>
+            </div>
+
+            <div class="opportunity__grid reveal-stagger">
+                <div class="opportunity__card reveal">
+                    <div class="opportunity__icon"><img src="./images/increased-revenue-icon.png" alt=""></div>
+                    <div class="opportunity__content">
+                        <h4>Più ordini nei picchi</h4>
+                        <p>Più transazioni chiuse proprio quando la domanda è più alta.</p>
+                    </div>
+                </div>
+
+                <div class="opportunity__card reveal">
+                    <div class="opportunity__icon"><img src="./images/operational-efficiency-icon.png" alt=""></div>
+                    <div class="opportunity__content">
+                        <h4>Più spesa per fan</h4>
+                        <p>Acquisto guidato e più semplice → scontrino medio più alto.</p>
+                    </div>
+                </div>
+
+                <div class="opportunity__card reveal">
+                    <div class="opportunity__icon"><img src="./images/data-driven-insights-icon.png" alt=""></div>
+                    <div class="opportunity__content">
+                        <h4>Più capacità su VIP &amp; hospitality</h4>
+                        <p>Percorsi e menu dedicati per aree premium e audience specifiche.</p>
+                    </div>
+                </div>
+
+                <div class="opportunity__card reveal">
+                    <div class="opportunity__icon"><img src="./images/scalability-icon.png" alt=""></div>
+                    <div class="opportunity__content">
+                        <h4>Più decisioni basate sui dati</h4>
+                        <p>Capisci cosa funziona e correggi durante l'evento, non dopo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FEATURE — FAN -->
+    <section class="feature feature--white" id="funzionalita">
+        <div class="container">
+            <div class="feature__text reveal">
+                <span class="section__eyebrow">Per il fan</span>
+                <h2>Meno stress, meno attese, più fluidità.</h2>
+                <p>Il fan scopre menu e servizi rapidamente, ordina dal proprio telefono e ritira con indicazioni chiare. Se il pagamento online non va a buon fine, può completare l'acquisto direttamente al banco.</p>
+                <ul class="feature__list">
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Accesso via QR</strong> dal browser, senza download.</span>
+                    </li>
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Ordine e pagamento</strong> dal proprio smartphone.</span>
+                    </li>
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Stato del ritiro</strong> sempre visibile sul telefono.</span>
+                    </li>
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Banco come fallback</strong> se il pagamento online non va a buon fine.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="feature__visual reveal">
+                <div class="feature__visual-glow" aria-hidden="true"></div>
+                <img src="./images/mobile2.png" alt="App Orlay Pay: menu prodotti e ordine dal telefono del fan" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FEATURE — STAFF -->
+    <section class="feature feature--dark feature--reverse">
+        <div class="container">
+            <div class="feature__text reveal">
+                <span class="section__eyebrow">Per lo staff</span>
+                <h2>Più velocità al banco, meno improvvisazione.</h2>
+                <p>Il pre-ordine arriva già strutturato. L'operatore vede totale, stato e prossima azione senza ricostruzioni manuali. Incasso e consegna rientrano nello stesso processo.</p>
+                <ul class="feature__list">
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Ordine strutturato</strong> al banco, non da ricostruire.</span>
+                    </li>
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Totale e prossima azione</strong> sempre visibili.</span>
+                    </li>
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Meno errori, meno training</strong> richiesto.</span>
+                    </li>
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Più fluidità</strong> nei momenti di picco.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="feature__visual reveal">
+                <div class="feature__visual-glow" aria-hidden="true"></div>
+                <img src="./images/laptop.png" alt="Schermate carrello e dettaglio ordine dello staff Orlay Pay" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FEATURE — ORGANIZER -->
+    <section class="feature feature--light">
+        <div class="container">
+            <div class="feature__text reveal">
+                <span class="section__eyebrow">Per l'organizzatore</span>
+                <h2>Controllo commerciale e operativo da una sola regia.</h2>
+                <p>Configura aree, menu, listini e percorsi di servizio. Monitora ordini, incassi, ritiri e performance per zona. Leggi cosa funziona in tempo reale e correggi durante l'evento.</p>
+                <ul class="feature__list">
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Configurazione</strong> di aree, menu, listini e percorsi.</span>
+                    </li>
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Monitoraggio live</strong> di ordini, incassi e ritiri per zona.</span>
+                    </li>
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Correzioni in tempo reale</strong> durante l'evento.</span>
+                    </li>
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Post-evento</strong> con dati utili per pricing, staffing e layout.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="feature__visual reveal">
+                <div class="feature__visual-glow" aria-hidden="true"></div>
+                <img src="./images/laptopphone.png" alt="Dashboard organizzatore Orlay Pay: KPI e monitoraggio in tempo reale" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. OFFLINE / RESILIENCE -->
+    <section class="section offline">
+        <div class="container">
+            <div class="section__header section__header--center">
+                <span class="section__eyebrow">Continuità di servizio</span>
+                <h2 class="section__title reveal">Se la rete mobile non basta, l'acquisto non si ferma.</h2>
+                <p class="section__subtitle reveal">
+                    Orlay Pay abilita sul telefono del fan un accesso web guidato: ordine, pagamento e ritiro restano raggiungibili anche senza internet o rete dati. Il banco resta sempre l'ultima opzione.
+                </p>
+            </div>
+
+            <div class="offline__grid reveal-stagger">
+                <div class="offline__card reveal">
+                    <div class="offline__card-step">1</div>
+                    <h4>Nessun download</h4>
+                    <p>Accesso immediato via QR dal browser del cliente.</p>
+                </div>
+                <div class="offline__card reveal">
+                    <div class="offline__card-step">2</div>
+                    <h4>Accesso dedicato</h4>
+                    <p>Una rete guest locale apre solo i servizi essenziali al percorso di acquisto.</p>
+                </div>
+                <div class="offline__card reveal">
+                    <div class="offline__card-step">3</div>
+                    <h4>Pagamento dal telefono</h4>
+                    <p>Il cliente completa la transazione anche senza usare la propria rete mobile.</p>
+                </div>
+                <div class="offline__card reveal">
+                    <div class="offline__card-step">4</div>
+                    <h4>Pickup sempre visibile</h4>
+                    <p>Ordini, stato e ritiro restano consultabili insieme a mappa e info dell'evento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FEATURE — LAYER OPERATIVO (mappa) -->
+    <section class="feature feature--white feature--reverse">
+        <div class="container">
+            <div class="feature__text reveal">
+                <span class="section__eyebrow">Layer operativo</span>
+                <h2>Mappa, info e guidance come parte del servizio.</h2>
+                <p>Mappa interattiva, indicazioni e percorsi dedicati non sono accessori: riducono domande ripetitive, alleggeriscono lo staff e rendono l'evento più leggibile nei momenti critici.</p>
+                <ul class="feature__list">
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Wayfinding</strong> per aiutare il fan a capire dove andare.</span>
+                    </li>
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Percorsi dedicati</strong> per VIP, hospitality, merch e pickup.</span>
+                    </li>
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Meno pressione</strong> sul personale info-point.</span>
+                    </li>
+                    <li>
+                        <span class="feature__list-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+                        <span><strong>Base</strong> per attivazioni premium e offerte contestuali.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="feature__visual reveal">
+                <div class="feature__visual-glow" aria-hidden="true"></div>
+                <img src="./images/paymentdevice.png" alt="Mappa interattiva e console multi-device dell'evento" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. AUDIENCE -->
+    <section class="section audience" id="audience">
+        <div class="container">
+            <div class="section__header section__header--center">
+                <span class="section__eyebrow">Per chi è</span>
+                <h2 class="section__title reveal">Pensato per eventi dove ogni minuto di coda costa ricavo.</h2>
+                <p class="section__subtitle reveal">
+                    Orlay Pay è adatto a contesti con alta densità di pubblico, più punti di servizio e domanda concentrata in finestre brevi.
+                </p>
+            </div>
+
+            <div class="audience__chips reveal">
+                <div class="audience__chip">
+                    <span class="audience__chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </span>
+                    Festival
+                </div>
+                <div class="audience__chip">
+                    <span class="audience__chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                    </span>
+                    Concerti
+                </div>
+                <div class="audience__chip">
+                    <span class="audience__chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                    </span>
+                    Stadi e palazzetti
+                </div>
+                <div class="audience__chip">
+                    <span class="audience__chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                    </span>
+                    Food court
+                </div>
+                <div class="audience__chip">
+                    <span class="audience__chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    </span>
+                    Hospitality
+                </div>
+                <div class="audience__chip">
+                    <span class="audience__chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </span>
+                    Aree VIP
+                </div>
+                <div class="audience__chip">
+                    <span class="audience__chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    </span>
+                    Merchandising
+                </div>
+                <div class="audience__chip">
+                    <span class="audience__chip-icon" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    </span>
+                    Eventi corporate
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. ANALYTICS -->
+    <section class="section analytics" id="analytics">
+        <div class="container">
+            <div class="section__header section__header--center">
+                <span class="section__eyebrow">Post-evento</span>
+                <h2 class="section__title reveal">Il valore non finisce a fine serata.</h2>
+                <p class="section__subtitle reveal">
+                    Performance per area, fascia oraria, punto di servizio e categoria. Lettura dei picchi reali e dei colli di bottiglia. Insight concreti per il prossimo evento, non solo report finali.
+                </p>
+            </div>
+
+            <div class="analytics__grid reveal-stagger">
+                <div class="analytics__card reveal">
+                    <div class="analytics__card-icon"><img src="./images/staff-icon.png" alt=""></div>
+                    <h4>Performance per area</h4>
+                    <p>Quali zone vendono e quali rallentano l'esperienza fan.</p>
+                </div>
+
+                <div class="analytics__card reveal">
+                    <div class="analytics__card-icon"><img src="./images/queue-icon.png" alt=""></div>
+                    <h4>Picchi reali</h4>
+                    <p>Quando la domanda cresce davvero e dove si concentra.</p>
+                </div>
+
+                <div class="analytics__card reveal">
+                    <div class="analytics__card-icon"><img src="./images/operational-efficiency-icon.png" alt=""></div>
+                    <h4>Mix prodotti</h4>
+                    <p>Cosa converte, cosa resta indietro, dove si perde domanda.</p>
+                </div>
+
+                <div class="analytics__card reveal">
+                    <div class="analytics__card-icon"><img src="./images/scalability-icon.png" alt=""></div>
+                    <h4>Decisioni migliori</h4>
+                    <p>Insight per pricing, staffing, layout e offerta del prossimo evento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. CTA / FORM -->
+    <section class="cta-section" id="demo">
+        <div class="container">
+            <div class="cta-section__text reveal">
+                <span class="section__eyebrow">Prenota una demo</span>
+                <h2>Vuoi capire dove il tuo evento sta perdendo vendite?</h2>
+                <p>Prenota una demo: analizziamo insieme flussi, punti bar, aree critiche e opportunità di ricavo per il tuo prossimo evento.</p>
+
+                <ul class="cta-section__bullets">
+                    <li>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3BB4E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Diagnosi rapida sul tuo formato di evento
+                    </li>
+                    <li>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3BB4E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Demo live di console, app fan e dashboard
+                    </li>
+                    <li>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3BB4E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Stima dell'impatto su ricavi e tempi di servizio
+                    </li>
+                </ul>
+            </div>
+
+            <div class="reveal">
+                <form class="cta-form" id="demoForm" novalidate>
+                    <div class="cta-form__fields" id="formFields">
+                        <div class="cta-form__row">
+                            <div class="cta-form__group">
+                                <label for="nome">Nome *</label>
+                                <input type="text" id="nome" name="nome" placeholder="Il tuo nome" required>
+                            </div>
+                            <div class="cta-form__group">
+                                <label for="azienda">Azienda / venue *</label>
+                                <input type="text" id="azienda" name="azienda" placeholder="Nome azienda o venue" required>
+                            </div>
+                        </div>
+
+                        <div class="cta-form__row">
+                            <div class="cta-form__group">
+                                <label for="tipoEvento">Tipo di evento *</label>
+                                <select id="tipoEvento" name="tipoEvento" required>
+                                    <option value="" disabled selected>Seleziona</option>
+                                    <option value="festival">Festival</option>
+                                    <option value="concerto">Concerto</option>
+                                    <option value="stadio">Stadio / Palazzetto</option>
+                                    <option value="food-court">Food court</option>
+                                    <option value="hospitality">Hospitality</option>
+                                    <option value="corporate">Evento corporate</option>
+                                    <option value="altro">Altro</option>
+                                </select>
+                            </div>
+                            <div class="cta-form__group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" placeholder="email@azienda.com" required>
+                            </div>
+                        </div>
+
+                        <div class="cta-form__group">
+                            <label for="telefono">Telefono</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="+39 ...">
+                        </div>
+
+                        <div class="cta-form__group">
+                            <label for="messaggio">Messaggio <span style="font-weight:400; color:var(--color-text-muted);">(opzionale)</span></label>
+                            <textarea id="messaggio" name="messaggio" placeholder="Raccontaci il tuo evento o le tue esigenze..."></textarea>
+                        </div>
+
+                        <div class="cta-form__submit">
+                            <button type="submit" class="btn btn--primary btn--block">Richiedi una demo</button>
+                        </div>
+
+                        <p class="cta-form__microcopy">Ti ricontattiamo solo per valutare il progetto Orlay Pay.</p>
+                    </div>
+
+                    <div class="cta-form__success" id="formSuccess">
+                        <div class="cta-form__success-icon" aria-hidden="true">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#28C840" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <h3>Richiesta inviata!</h3>
+                        <p>Grazie per il tuo interesse. Ti ricontatteremo al più presto per valutare insieme il progetto.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-bar">
+        <div class="container">
+            <div class="footer-bar__logo">
+                <img src="./images/Orlay Pay icon jpg-01.jpg" alt="Orlay Pay">
+            </div>
+            <p class="footer-bar__copy">&copy; 2026 Orlay Pay. Tutti i diritti riservati.</p>
+        </div>
+    </footer>
+
+    <script>
+        'use strict';
+
+        // Navbar scroll
+        (() => {
+            const navbar = document.getElementById('navbar');
+            const SCROLL_THRESHOLD = 40;
+            const handleScroll = () => {
+                if (window.scrollY > SCROLL_THRESHOLD) navbar.classList.add('is-scrolled');
+                else navbar.classList.remove('is-scrolled');
+            };
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => { handleScroll(); ticking = false; });
+                    ticking = true;
+                }
+            }, { passive: true });
+            handleScroll();
+        })();
+
+        // Mobile menu
+        (() => {
+            const toggle = document.getElementById('mobileToggle');
+            const menu = document.getElementById('mobileMenu');
+            const links = menu.querySelectorAll('a');
+            const closeMenu = () => {
+                toggle.classList.remove('is-active');
+                menu.classList.remove('is-open');
+                toggle.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            };
+            toggle.addEventListener('click', () => {
+                const isOpen = menu.classList.contains('is-open');
+                if (isOpen) closeMenu();
+                else {
+                    toggle.classList.add('is-active');
+                    menu.classList.add('is-open');
+                    toggle.setAttribute('aria-expanded', 'true');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+            links.forEach(link => link.addEventListener('click', closeMenu));
+        })();
+
+        // Smooth scroll
+        (() => {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', (e) => {
+                    const targetId = anchor.getAttribute('href');
+                    if (targetId === '#') return;
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        const navbarHeight = document.getElementById('navbar').offsetHeight;
+                        const targetPosition = target.getBoundingClientRect().top + window.scrollY - navbarHeight;
+                        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                    }
+                });
+            });
+        })();
+
+        // Form
+        (() => {
+            const form = document.getElementById('demoForm');
+            const fields = document.getElementById('formFields');
+            const success = document.getElementById('formSuccess');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const required = form.querySelectorAll('[required]');
+                let isValid = true;
+                required.forEach(input => {
+                    input.style.borderColor = '';
+                    if (!input.value.trim()) {
+                        isValid = false;
+                        input.style.borderColor = '#FF5F57';
+                        input.addEventListener('input', function handler() {
+                            if (this.value.trim()) {
+                                this.style.borderColor = '';
+                                this.removeEventListener('input', handler);
+                            }
+                        });
+                    }
+                });
+                const emailInput = form.querySelector('#email');
+                if (emailInput.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value)) {
+                    isValid = false;
+                    emailInput.style.borderColor = '#FF5F57';
+                }
+                if (!isValid) return;
+                fields.style.display = 'none';
+                success.classList.add('is-visible');
+                success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        })();
+
+        // Reveal on scroll
+        (() => {
+            const revealElements = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+                revealElements.forEach(el => observer.observe(el));
+            } else {
+                revealElements.forEach(el => el.classList.add('is-visible'));
+            }
+        })();
+    </script>
+</body>
+</html>
